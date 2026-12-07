@@ -9,6 +9,7 @@
     :root {
         --color-text: #000;
         --color-bg: #eee;
+        --color-code-bg: #ddd;
         --color-border: #000;
     }
 }
@@ -17,6 +18,7 @@
     :root {
         --color-text: #fff;
         --color-bg: #111;
+        --color-code-bg: #222;
         --color-border: #fff;
     }
 }
@@ -26,12 +28,23 @@ a:hover {
 }
 
 body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    grid-template-rows: auto 1fr;
+
 	color: var(--color-text);
     background: var(--color-bg);
     font-family: var(--font-base);
 }
 
+code {
+    background: var(--color-code-bg);
+}
+
 .header {
+    grid-column: 1 / -1;
     padding: 0 0 0 1em;
 
     border-bottom: 1px solid var(--color-border);
@@ -43,10 +56,7 @@ body {
 }
 
 .nav {
-	padding: 1em 0 0 0.5em;
-    height: 100%;
-    width: 4.5em;
-    position: absolute;
+	padding: 0.5em 0.5em 0 0.5em;
 
 	font-size: var(--font-size-nav);
     border-right: 1px solid var(--color-border);
@@ -61,9 +71,8 @@ body {
 }
 
 .main {
+    min-width: 0;
 	padding: 1em 3em 1em 3em;
-    margin-left: 4em;
-    position: absolute;
 
     font-size: var(--font-size-main);
 }
@@ -71,4 +80,30 @@ body {
 .main a {
 	color: var(--color-link);
     text-decoration: none;
+}
+
+@media (max-width: 50rem) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1em;
+        padding: 0.5em 1em;
+        font-size: 1.1rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav a {
+        margin-bottom: 0;
+    }
+
+    .main {
+        padding: 1em;
+        font-size: 1.25rem;
+    }
 }
