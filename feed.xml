@@ -13,6 +13,13 @@
 			<link>https://jameskeywood.github.io/blog/test/index.html</link>
     		<pubDate>Tue, 17 Mar 2026 00:00:00 GMT</pubDate>
     		<description>Test description</description>
+		</item>
+
+		<item>
+    		<title>Managing NixOS system generations and bootloader entries</title>
+			<link>https://jameskeywood.github.io/blog/nixos-generations/index.html</link>
+    		<pubDate>Tue, 7 Dec 2026 00:00:00 GMT</pubDate>
+    		<description></description>
   		</item>
 
 	</channel>
