@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 	<meta charset="utf-8">
@@ -9,18 +9,18 @@
 </head>
 
 <body>
-	
+
 	<div class="header">
 		<h1> <a href="https://github.com/jameskeywood">James Keywood</a> portfolio</h1>
 	</div>
-	
+
 	<div class="nav">
 		<a href="/">about</a>
 		<a href="/projects">projects</a>
 		<a href="/papers">papers</a>
 		<a href="/blog">blog</a>
 	</div>
-	
+
 	<div class="main">
 		<h2>Managing NixOS system generations and bootloader entries</h2>
 
@@ -34,54 +34,44 @@
 
 		<p>Every time a NixOS configuration is rebuilt, a new system profile generation is created. These generations are made available through the bootloader, allowing rollbacks to previous working configurations in case something goes wrong.</p>
 
-		<h3>The problem</h3>
+		<h3>Managing bootloader entries</h3>
 
 		<p>It is easy to accumulate a large number of old system profile generation entries in the <code>/boot</code> partition. This means new system profile generations will not be displayed upon boot.</p>
 
-		<p>Therefore, it is useful to add a limit (10 in this case):</p>
+		<p>Inspect the available bootloader entries using:</p>
 
-		<code>
-			boot.loader.systemd-boot.enable = true;
-			boot.loader.systemd-boot.configurationLimit = 10;
-			boot.loader.efi.canTouchEfiVariables = true;
-		</code>
+		<code>$ ls /boot/loader/entries</code>
 
-		Inspect the available bootloader entries using:
+		<p>It is useful to add a limit (10 in this case):</p>
 
-		<code>
-			$ ls /boot/loader/entries
-		</code>
+		<code>boot.loader.systemd-boot.configurationLimit = 10;</code>
 
 		<p>Note that this only controls the bootloader entries. It does not automatically delete the corresponding Nix generations!</p>
 
-		<p>Therefore, there are some further commands that can be executed to clean-up old system profile generations.</p>
+		<h3>Managing system profile generations</h3>
+
+		<p>There are some further commands that can be executed to clean-up old system profile generations.</p>
 
 		<p>List the current system profiles:</p>
 
-		<code>
-			$ sudo nix-env --list-generations --profile /nix/var/nix/profiles/system
-		</code>
+		<code>$ sudo nix-env --list-generations --profile /nix/var/nix/profiles/system</code>
 
 		<p>Clean up all the generations, keeping the most recent 20:</p>
 
-		<code>
-			$ sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +20
-		</code>
+		<code>$ sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +20</code>
 
 		<p>Deleting generations does not automatically reclaim disk space. It removes references to old generations, making their associated store paths eligible for garbage collection.</p>
 
-		<code>
-			$ sudo nix-collect-garbage
-		</code>
+		<code>$ sudo nix-collect-garbage</code>
 
 		<h3>References</h3>
 		<ol>
-			<li>NixOS Wiki, <cite>Bootloader</cite>, <a href="https://nixos.wiki/wiki/Bootloader"></a></li>
-			<li>NixOS 2.35.6 Reference Manual, <cite>Profiles</cite>, <a href="https://nix.dev/manual/nix/2.35/package-management/profiles"></a></li>
-			<li>NixOS 2.35.6 Reference Manual, <cite>Garbage Collection</cite>, <a href="https://nix.dev/manual/nix/2.35/package-management/garbage-collection.html"></a></li>
+			<li>NixOS Wiki, <cite>Bootloader</cite>, <a href="https://nixos.wiki/wiki/Bootloader">link</a></li>
+			<li>NixOS 2.35.6 Reference Manual, <cite>Profiles</cite>, <a href="https://nix.dev/manual/nix/2.35/package-management/profiles">link</a></li>
+			<li>NixOS 2.35.6 Reference Manual, <cite>Garbage Collection</cite>, <a href="https://nix.dev/manual/nix/2.35/package-management/garbage-collection.html">link</a></li>
 		</ol>
 	</div>
-		
+
 </body>
 
 </html>
