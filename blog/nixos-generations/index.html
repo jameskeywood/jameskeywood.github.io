@@ -36,17 +36,31 @@
 
 		<h3>Managing bootloader entries</h3>
 
-		<p>It is easy to accumulate a large number of old system profile generation entries in the <code>/boot</code> partition. This means new system profile generations will not be displayed upon boot.</p>
+		<p>It is easy to accumulate a large number of old system profile generation entries in the <code>/boot</code> partition. For small EFI partitions, this may fill up and reach capacity. In this case, new system profile generations will not be displayed upon boot.</p>
+
+		<p>It is therefore useful to add a limit to these bootloader entries, perhaps 10.</p>
+
+		<p>Note that this only controls the bootloader entries. It does not automatically delete the corresponding Nix generations!</p>
+
+		<h4>systemd-boot (UEFI only)</h4>
 
 		<p>Inspect the available bootloader entries using:</p>
 
 		<code>$ ls /boot/loader/entries</code>
 
-		<p>It is useful to add a limit (10 in this case):</p>
+		<p>Add the limit in the <code>configuration.nix</code>:</p>
 
 		<code>boot.loader.systemd-boot.configurationLimit = 10;</code>
 
-		<p>Note that this only controls the bootloader entries. It does not automatically delete the corresponding Nix generations!</p>
+		<h4>GRUB (UEFI or legacy BIOS)</h4>
+
+		<p>Inspect the available bootloader entries using:</p>
+
+		<code>$ vim /boot/grub/grub.cfg</code>
+
+		<p>Add the limit in the <code>configuration.nix</code>:</p>
+
+		<code>boot.loader.grub.configurationLimit = 10;</code>
 
 		<h3>Managing system profile generations</h3>
 
@@ -66,9 +80,9 @@
 
 		<h3>References</h3>
 		<ol>
-			<li>NixOS Wiki, <cite>Bootloader</cite>, <a href="https://nixos.wiki/wiki/Bootloader">link</a></li>
-			<li>NixOS 2.35.6 Reference Manual, <cite>Profiles</cite>, <a href="https://nix.dev/manual/nix/2.35/package-management/profiles">link</a></li>
-			<li>NixOS 2.35.6 Reference Manual, <cite>Garbage Collection</cite>, <a href="https://nix.dev/manual/nix/2.35/package-management/garbage-collection.html">link</a></li>
+			<li>NixOS Wiki, <cite>Bootloader</cite>, <a href="https://nixos.wiki/wiki/Bootloader" target="_blank">nixos.wiki/wiki/Bootloader</a></li>
+			<li>NixOS 2.35.6 Reference Manual, <cite>Profiles</cite>, <a href="https://nix.dev/manual/nix/2.35/package-management/profiles" target="_blank">nix.dev/manual/nix/2.35/package-management/profiles</a></li>
+			<li>NixOS 2.35.6 Reference Manual, <cite>Garbage Collection</cite>, <a href="https://nix.dev/manual/nix/2.35/package-management/garbage-collection.html" target="_blank">nix.dev/manual/nix/2.35/package-management/garbage-collection.html</a></li>
 		</ol>
 	</div>
 
