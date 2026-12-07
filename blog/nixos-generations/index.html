@@ -22,7 +22,9 @@
 	</div>
 
 	<div class="main">
-		<h2>The general idea</h2>
+		<h2>Managing NixOS system generations and bootloader entries</h2>
+
+		<h3>The general idea</h3>
 
 		<p>NixOS manages which system generations are exposed through the bootloader. Nix manages the profiles and generations themselves.</p>
 
@@ -32,7 +34,7 @@
 
 		<p>Every time a NixOS configuration is rebuilt, a new system profile generation is created. These generations are made available through the bootloader, allowing rollbacks to previous working configurations in case something goes wrong.</p>
 
-		<h2>Managing bootloader entries</h2>
+		<h3>Managing bootloader entries</h3>
 
 		<p>It is easy to accumulate a large number of old system profile generation entries in the <code>/boot</code> partition. For small EFI partitions, this may fill up and reach capacity. In this case, new system profile generations will not be displayed upon boot.</p>
 
@@ -40,7 +42,7 @@
 
 		<p>Note that this only controls the bootloader entries. It does not automatically delete the corresponding Nix generations!</p>
 
-		<h3>systemd-boot (UEFI only)</h3>
+		<h4>systemd-boot (UEFI only)</h4>
 
 		<p>Inspect the available bootloader entries using:</p>
 
@@ -50,7 +52,7 @@
 
 		<code>boot.loader.systemd-boot.configurationLimit = 10;</code>
 
-		<h3>GRUB (UEFI or legacy BIOS)</h3>
+		<h4>GRUB (UEFI or legacy BIOS)</h4>
 
 		<p>Inspect the available bootloader entries using:</p>
 
@@ -60,7 +62,7 @@
 
 		<code>boot.loader.grub.configurationLimit = 10;</code>
 
-		<h2>Managing system profile generations</h2>
+		<h3>Managing system profile generations</h3>
 
 		<p>There are some further commands that can be executed to clean-up old system profile generations.</p>
 
@@ -76,7 +78,7 @@
 
 		<code>$ sudo nix-collect-garbage</code>
 
-		<h2>References</h2>
+		<h3>References</h3>
 		<ol>
 			<li>NixOS Wiki, <cite>Bootloader</cite>, <a href="https://nixos.wiki/wiki/Bootloader" target="_blank">nixos.wiki/wiki/Bootloader</a></li>
 			<li>NixOS 2.35.6 Reference Manual, <cite>Profiles</cite>, <a href="https://nix.dev/manual/nix/2.35/package-management/profiles" target="_blank">nix.dev/manual/nix/2.35/package-management/profiles</a></li>
