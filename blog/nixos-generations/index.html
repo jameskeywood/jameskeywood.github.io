@@ -66,6 +66,20 @@
 
 		<p>There are some further commands that can be executed to clean-up old system profile generations.</p>
 
+		<h4>Using only <code>nix-collect-garbage</code></h4>
+
+		<p>To simply remove all old generations, leaving the current generation:</p>
+
+		<code>$ sudo nix-collect-garbage -d</code>
+
+		<p>To remove generations older than 30 days (preserving the current generation) run the following:</p>
+
+		<code>$ sudo nix-collect-garbage --delete-older-than 30d</code>
+
+		<p>These garbage collection commands remove old profile generations before collecting unreachable store paths.</p>
+
+		<h4>Using <code>nix-env</code> and <code>nix-collect-garbage</code></h4>
+
 		<p>List the current system profiles:</p>
 
 		<code>$ sudo nix-env --list-generations --profile /nix/var/nix/profiles/system</code>
